@@ -28,27 +28,7 @@ An alert is triggered when the system detects:
 #### Purpose
 This detection rule is specifically designed to identify potential DoS attack attempts against network infrastructure based on TippingPoint IPS logs. Note that this rule focuses on detection only, not mitigation.
 
-## Data Collection
 
-### Key Data Elements Captured During Detection
-
-When a DoS attack is detected, the following data points are collected for analysis:
-
-| Data Element | Description |
-|--------------|-------------|
-| Attacker Host Name | Name of the host initiating the attack |
-| Attacker User Name | Username associated with the attacking system (if available) |
-| Target User Name | Username of the targeted system (if applicable) |
-| Target Network Zone | Network segment being targeted |
-| Attacker Zone Resource | Network resources being used by the attacker |
-| Attacker Address | Source IP address of the attack |
-| Device Custom String5 | Additional custom information about the attack |
-| Target Host Name | Name of the targeted host |
-| Target Service Port | Port number being targeted |
-| Target Address | Destination IP address of the attack |
-| Target Zone Resource | Network resources being targeted |
-| Device Custom String1 | Additional custom information about the attack |
-| Customer Resource | Customer-specific resource information |
 
 ## Implementation Reference
 
@@ -66,7 +46,3 @@ When a DoS attack is detected:
 2. Identify the source and target of the attack
 3. Assess the potential impact on network resources
 4. Follow the organization's incident response plan for DoS attacks
-
----
-
-**Last Updated:** April 29, 2025

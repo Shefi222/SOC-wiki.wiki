@@ -14,12 +14,7 @@ href="file:///C:/Users/SHEFI/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xm
 <link rel=Edit-Time-Data
 href="file:///C:/Users/SHEFI/AppData/Local/Temp/msohtmlclip1/01/clip_editdata.mso">
 <!--[if !mso]>
-<style>
-v\:* {behavior:url(#default#VML);}
-o\:* {behavior:url(#default#VML);}
-w\:* {behavior:url(#default#VML);}
-.shape {behavior:url(#default#VML);}
-</style>
+
 <![endif]--><!--[if gte mso 9]><xml>
  <o:OfficeDocumentSettings>
   <o:AllowPNG/>

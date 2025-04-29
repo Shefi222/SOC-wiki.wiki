@@ -1,87 +1,109 @@
-# Windows Server Unauthorized Account Creation Detection
+# Illegal Account Creation Detection Guidelines
 
 ## Overview
 
-| Item | Description |
+This document outlines the detection criteria and response procedures for unauthorized account creation on Windows systems. These detections help identify potential security breaches, insider threats, or policy violations.
+
+## Key Definitions
+
+| Term | Definition |
 |------|------------|
-| **Attack Category** | Account Misuse, Unauthorized Account Creation |
-| **Risk Level** | High |
-| **Systems Affected** | Windows Servers |
+| **Illegal Account Creation** | The unauthorized creation of user accounts on systems or networks, often for malicious purposes |
+| **Local Account** | A user account that exists only on a specific computer or device, rather than on a domain |
+| **Domain Account** | A user account that exists on a domain controller and can be used to access resources throughout the domain |
+| **Privileged Account** | An account with elevated permissions that allow it to perform administrative or system-level functions |
 
-This detection mechanism identifies when new user accounts are created outside of approved provisioning processes on Windows servers. Unauthorized account creation may indicate:
+## Detection Rules
 
-- A compromised administrative account
-- An insider threat attempting to establish persistent access
-- Violation of account management policies
-- Potential preparation for lateral movement within the environment
+### 1. Local Account Creation Detection
 
-## Detection Details
+**Description:**  
+Detects when a local user account is created on a Windows system outside of normal provisioning processes.
 
-### Detection Criteria
+**Detection Criteria:**
+- A local Windows user account is created
+- The account is not associated with a domain (ValidDomain.Domain Is NULL)
+- Account creation is matched against "Windows User Account Created" filters
 
-The system will alert when **all** of the following conditions are met:
+**Alert Threshold:**
+- Single event within a 2-minute window
 
-- A Windows account creation event (Event ID 4720) is detected
-- The newly created account has a valid username
-- The account name does not appear in the pre-approved users list
+**Correlation Parameters:**
+- Multiple system identifiers are tracked to correlate related activities
+- Full source, destination, and target details are preserved
 
-### Specific Parameters
+**Implementation Location:**  
+Rule Path: `/All Rules/MSSP/ENC/Use cases/Windows server protection/Illegal account creation/Local Account Created`
 
-- **Alert Threshold**: Immediate (single event)
-- **Monitoring Timeframe**: 5-minute window
-- **Correlation Fields**:
-  - **Unique Value**: Target Username (the created account)
-  - **Matching Value**: Host Name (the server where the account was created)
-  - **Matching Value**: Creator Username (who created the account)
+---
+
+### 2. Privileged Account Creation Detection
+
+**Description:**  
+Identifies when privileged accounts are created on Windows systems, which could indicate unauthorized administrative access attempts.
+
+**Detection Criteria:**
+- Windows account creation event occurs (Event IDs 624 or 4720)
+- The new account matches entries in privileged account lists:
+  - "All Default Privileged Accounts" list
+  - "All Privileged User Accounts" list
+- Not a correlation event type
+
+**Alert Threshold:**
+- Immediate (within 1 second)
+
+**Correlation Parameters:**
+- Tracks attacker details, target system information, and account properties
+- Preserves Windows-specific information like group names
+
+**Implementation Location:**  
+Rule Path: `/All Rules/MSSP/ENC/Use cases/Windows server protection/Illegal account creation/Windows Illegal Account Creation`
 
 ## Response Procedures
 
-### 1. Initial Assessment
+### Initial Assessment
 
-- Verify if the account creation is part of an approved change
-- Check if the administrator who created the account was authorized to do so
-- Confirm if the timing is consistent with scheduled maintenance windows
+1. **Verify Account Creation Context:**
+   - Was this account created as part of an approved change?
+   - Is the administrator who created the account authorized?
+   - Does the timing align with maintenance windows?
 
-### 2. Investigation Steps
+2. **Examine Account Properties:**
+   - Check account group memberships
+   - Review permission levels
+   - Examine account restrictions and settings
 
-- Examine the properties of the newly created account:
-  - Group memberships (especially privileged groups)
-  - Password policy settings
-  - Account restrictions
-- Review additional actions by the administrator who created the account
-- Check for other suspicious activities from the host where the account was created
+### Investigation Steps
 
-### 3. Remediation Actions
+1. **Account Analysis:**
+   - Determine if the account name follows naming conventions
+   - Check if the account has been added to sensitive groups
+   - Review what actions were taken after account creation
 
-| Severity | Action |
-|----------|--------|
-| **False Positive** | Update approved users list if appropriate |
-| **Policy Violation** | Disable account and notify management |
-| **Suspicious Activity** | Disable account, reset admin credentials, preserve evidence |
-| **Confirmed Attack** | Isolate affected systems, disable all related accounts, initiate incident response |
+2. **System Context Review:**
+   - Look for other suspicious activities on the system
+   - Review recent login attempts
+   - Check for configuration changes
 
-## Maintenance Guidelines
+### Remediation Actions
 
-### Approved Users List Management
+| Scenario | Action Steps |
+|----------|-------------|
+| **Unauthorized Local Account** | 1. Disable account immediately<br>2. Document findings<br>3. Review local admin activity |
+| **Unauthorized Privileged Account** | 1. Disable account immediately<br>2. Reset admin credentials<br>3. Preserve forensic evidence<br>4. Escalate to security team |
+| **Policy Violation** | 1. Disable account if needed<br>2. Document incident<br>3. Notify management<br>4. Follow up with account creator |
 
-The approved users list should be maintained through:
+## Monitoring and Maintenance
 
-1. Regular review of service accounts (monthly)
-2. Integration with the change management system
-3. Synchronization with HR onboarding processes
-4. Periodic validation against Active Directory
+### Account Lists Management
+
+- Regularly update privileged account lists
+- Review and validate detection filters quarterly
+- Synchronize with identity management systems
 
 ### False Positive Reduction
 
-To minimize false positives:
-
-- Update the approved users list before scheduled provisioning activities
-- Implement exemptions for automated system accounts within specific criteria
-- Regularly review and refine detection thresholds
-
-## Technical Implementation
-
-- **Rule Path**: `/All Rules/Real-time Rules/MSSP/ENC/Use cases/Account monitoring/Illegal Account Creation`
-- **Required Log Sources**: Windows Security Event Logs
-- **Integration Points**: Active Directory, HR systems, Change Management platform
+- Document legitimate account creation patterns
+- Create exceptions for authorized service accounts
+- Update detection rules after system changes
 

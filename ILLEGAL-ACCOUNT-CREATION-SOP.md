@@ -85,8 +85,3 @@ To minimize false positives:
 - **Required Log Sources**: Windows Security Event Logs
 - **Integration Points**: Active Directory, HR systems, Change Management platform
 
-## References
-
-- Microsoft Documentation: [Security Event ID 4720](https://docs.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4720)
-- MITRE ATT&CK: [Account Creation (T1136)](https://attack.mitre.org/techniques/T1136/)
-- CIS Controls: Control 5 - Account Management

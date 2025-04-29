@@ -1,8 +1,3 @@
-
-
-
-
-
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Denial of Service Attack Detection - Standard Operating Procedure</h1>
@@ -32,6 +27,6 @@ Device Custom String | Custom fields in the security event logs that contain add
 <li>Follow the organization's incident response plan for DoS attacks</li>
 </ol>
 <hr>
-
+<p><strong>Last Updated:</strong> April 29, 2025</p></body></html><!--EndFragment-->
 </body>
 </html>
